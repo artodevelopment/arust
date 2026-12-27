@@ -1,0 +1,6 @@
+(function(){'use strict';const $=q=>document.querySelector(q);
+const T=[['t-night','Полночь','#6cb8ff','#0a0f1a'],['home','ARust','#6fdc9f','#0c0f0e'],['t-rust','Ржавчина','#f08a5d','#120e0c'],['t-lilac','Сирень','#b79bff','#110f17'],['t-wine','Вишня','#ff7d8c','#150c10'],['t-paper','Бумага','#1f8f5a','#f2f4f3']];
+const box=$('.themes'),im=$('#tImg');T.forEach(([id,n,a,b],i)=>{const x=document.createElement('button');x.type='button';x.setAttribute('aria-pressed',String(!i));x.innerHTML='<i></i>';x.firstChild.style.cssText='--a:'+a+';--b:'+b;x.append(n);x.onclick=()=>{im.src='img/'+id+'.webp';im.alt='ARust, тема «'+n+'»';box.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',String(y===x)))};box.append(x)});
+const d=$('#zoom');document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const g=d.querySelector('img');g.src='img/'+b.dataset.i+'.webp';g.alt=b.querySelector('b').textContent;d.showModal()});d.onclick=()=>d.close();
+/* номер свежей версии; если GitHub не ответил, остаётся прежняя подпись */
+fetch('https://api.github.com/repos/artodevelopment/arust-releases/releases/latest').then(r=>r.ok?r.json():null).then(r=>{const a=r&&(r.assets||[]).find(x=>/Setup\.exe$/.test(x.name));if(a)$('#ver').textContent='Версия '+r.tag_name.replace(/^v/,'')+', '+Math.round(a.size/1048576)+' МБ'}).catch(()=>{})})();
