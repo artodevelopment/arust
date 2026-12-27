@@ -189,7 +189,7 @@ const T=[['t-night',L.c0,'#6cb8ff','#0a0f1a'],['home','ARust','#6fdc9f','#0c0f0e
 T.forEach(([id,n,a,b],i)=>{const x=document.createElement('button');x.type='button';x.setAttribute('aria-pressed',String(!i));x.innerHTML='<i></i>';x.firstChild.style.cssText='--a:'+a+';--b:'+b;x.append(n);x.onclick=async()=>{box.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',String(y===x)));const im=new Image(1904,993);im.src='img/'+id+'.webp?'+IV[id];im.alt=L.theme.replace('{name}',n);try{await im.decode()}catch{}if(x.getAttribute('aria-pressed')!=='true')return;while(th.children.length>1)th.firstChild.remove();th.append(im)};box.append(x)});
 const d=$('#zoom');$$('[data-i]').forEach(b=>b.onclick=()=>{const g=d.querySelector('img');g.src='img/'+b.dataset.i+'.webp?'+IV[b.dataset.i];g.alt=b.querySelector('b').textContent;d.showModal()});d.onclick=()=>d.close();
 fetch('https://api.github.com/repos/artodevelopment/arust-releases/releases/latest').then(r=>r.ok?r.json():null).then(r=>{const a=r&&(r.assets||[]).find(x=>/Setup\.exe$/.test(x.name));if(a)$('#ver').textContent=L.ver.replace('{v}',r.tag_name.replace(/^v/,'')).replace('{n}',Math.round(a.size/1048576))}).catch(()=>{});
-const lg=$('.lg');lg.querySelectorAll('a').forEach(a=>a.onclick=()=>{try{localStorage.setItem('arust.site.lang',a.dataset.l)}catch{}if(location.hash)a.href=a.href.split('#')[0]+location.hash});
+const lg=$('.lg');lg.querySelectorAll('a').forEach(a=>a.onclick=()=>{try{localStorage.setItem('arust.site.lang',a.dataset.l)}catch{}});
 document.addEventListener('click',e=>{if(!lg.contains(e.target))lg.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lg.open){lg.open=false;lg.firstElementChild.focus()}});
 })();
 </script></body></html>
